@@ -235,6 +235,9 @@ h1.hero-title em { color: var(--accent); font-style: normal; }
 .badge-ph  { background: rgba(244,114,182,0.12); color: var(--pink);  border: 1px solid rgba(244,114,182,0.25); }
 .badge-asean { background: rgba(167,139,250,0.12); color: var(--purple); border: 1px solid rgba(167,139,250,0.25); }
 .badge-jp  { background: rgba(255,94,94,0.12); color: var(--coral);   border: 1px solid rgba(255,94,94,0.25); }
+.badge-bn  { background: rgba(45,212,191,0.12); color: #2dd4bf; border: 1px solid rgba(45,212,191,0.25); }
+.badge-cn  { background: rgba(251,146,60,0.12); color: #fb923c; border: 1px solid rgba(251,146,60,0.25); }
+.badge-tw  { background: rgba(132,204,22,0.12); color: #84cc16; border: 1px solid rgba(132,204,22,0.25); }
 .badge-cat { background: rgba(255,255,255,0.06); color: var(--text3); border: 1px solid var(--border); font-size: 9px; }
 .badge-edition { background: rgba(255,180,0,0.10); color: var(--amber); border: 1px solid rgba(255,180,0,0.25); font-size: 9px; }
 .card-date { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text3); white-space: nowrap; }
@@ -351,6 +354,7 @@ const CAT_META = {
 const COUNTRY_CLASS = {
   Vietnam: 'badge-vn', Malaysia: 'badge-my', Indonesia: 'badge-id',
   Philippines: 'badge-ph', ASEAN: 'badge-asean', Japan: 'badge-jp',
+  Brunei: 'badge-bn', China: 'badge-cn', Taiwan: 'badge-tw',
 };
 
 let NEWS_DATA     = [];
@@ -459,8 +463,8 @@ function updateStats() {
 }
 
 function buildCharts() {
-  const countryOrder  = ['Vietnam','Malaysia','Philippines','Indonesia','ASEAN','Japan'];
-  const countryColors = ['#00c8ff','#00e5a0','#f472b6','#ffb400','#a78bfa','#ff5e5e'];
+  const countryOrder  = ['Vietnam','Malaysia','Philippines','Indonesia','Brunei','ASEAN','Japan','China','Taiwan'];
+  const countryColors = ['#00c8ff','#00e5a0','#f472b6','#ffb400','#2dd4bf','#a78bfa','#ff5e5e','#fb923c','#84cc16'];
   const countryLabels = countryOrder.filter(c => NEWS_DATA.some(n => n.country === c));
   const countryData   = countryLabels.map(c => NEWS_DATA.filter(n => n.country === c).length);
   const countryBg     = countryLabels.map(c => countryColors[countryOrder.indexOf(c)] || '#7a8a9e');
